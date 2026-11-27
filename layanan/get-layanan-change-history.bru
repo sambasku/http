@@ -1,0 +1,31 @@
+meta {
+  name: Get Layanan Change History (public)
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/layanan/{{layanan_slug}}/change-history?limit=20
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  layanan_slug: layanan-uji-bruno
+}
+
+docs {
+  # GET /api/v1/layanan/:slug/change-history
+  Timeline riwayat perubahan layanan - publik, tanpa auth (67-api-change-history-explore.md).
+  Terbaru dulu, cursor = id item terakhir. 404 bila slug tidak ada / belum tayang.
+}
+
+tests {
+  test("200 timeline ATAU 404", function () {
+    expect([200, 404]).to.include(res.status);
+    if (res.status === 200) {
+      expect(res.body.success).to.equal(true);
+      expect(res.body.data).to.be.an("array");
+      expect(res.body.meta).to.have.property("has_more");
+    }
+  });
+}
