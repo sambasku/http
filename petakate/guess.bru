@@ -1,0 +1,30 @@
+meta {
+  name: Petakate guess
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/petakate/guess
+  body: json
+  auth: none
+}
+
+headers {
+  X-Device-Id: {{deviceId}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "puzzle_id": "{{petakatePuzzleId}}",
+    "guess": "{{petakateGuess}}",
+    "guess_id": "{{petakateGuessId}}"
+  }
+}
+
+docs {
+  Tebakan. guess_id ULID client untuk idempotency.
+  Invalid (bukan lemma / panjang salah) → 200 status invalid, nyawa utuh.
+  Selesai → 409. Puzzle basi → 410.
+}
