@@ -1,0 +1,17 @@
+docs {
+Unlove foto (login).
+}
+
+meta {
+  name: Delete Photo Love
+  seq: 3
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/photos/place/{{photoRef}}/love
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}

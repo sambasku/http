@@ -1,0 +1,17 @@
+meta {
+  name: Record Karya View (public)
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/karya/{{karyaSlug}}/view
+  body: none
+  auth: none
+}
+
+docs {
+  # POST /api/v1/karya/:slug/view
+  Catat view detail karya (mobile saat detail dibuka).
+  Slug tak dikenal / draft = no-op tetap 200.
+  Unik per pembaca per hari WIB: user login (u:) > X-Device-Id (d:) > IP (ip:).
+}

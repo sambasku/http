@@ -1,0 +1,19 @@
+docs {
+Daftar custom stiker privat milik user login (66-api-sticker-favorites-custom.md).
+200 sukses: { success: true, data: StickerPublicWire[] }
+401 tanpa token.
+}
+
+meta {
+  name: List My Custom Stickers
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/stickers/mine
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{contributor_access_token}}
+}

@@ -1,0 +1,18 @@
+docs {
+Daftar penonton Jinye (author only). Cursor pagination.
+}
+
+meta {
+  name: List Jinye Viewers
+  seq: 35
+}
+
+get {
+  url: {{baseUrl}}/api/v1/jinye/{{jinye_id}}/viewers?limit=20
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}

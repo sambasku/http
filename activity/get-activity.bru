@@ -23,7 +23,9 @@ lihat `get-activity-category.bru`).
           },
           "body": "…",
           "subtitle": "lading",
-          "target": { "type": "word", "id": "01…" }
+          "target": { "type": "word", "id": "01…" },
+          "preview_image_url": null,
+          "preview_image_count": null
         }
       ],
       "meta": {
@@ -67,6 +69,8 @@ tests {
       expect(item).to.have.property('kind');
       expect(item).to.have.property('created_at');
       expect(item).to.have.property('body');
+      expect(item).to.have.property('preview_image_url');
+      expect(item).to.have.property('preview_image_count');
       expect(item).to.not.have.property('email');
       if (item.actor) {
         expect(item.actor).to.not.have.property('email');

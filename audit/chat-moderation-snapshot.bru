@@ -1,0 +1,29 @@
+docs {
+GET /api/v1/admin/chat/messages/:id/snapshot - salinan moderasi pesan chat yang sudah dihapus (isi + riwayat suntingan).
+Hanya admin & root. Setiap akses dicatat di audit log. 404 jika pesan belum pernah dihapus.
+Pengguna biasa tidak punya akses (403).
+}
+
+meta {
+  name: Admin Chat Moderation Snapshot
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/admin/chat/messages/{{chat_message_id}}/snapshot
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+tests {
+  test("200 + snapshot envelope untuk admin", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data).to.have.property('message_id');
+    expect(res.body.data.revisions).to.be.an('array');
+  });
+}

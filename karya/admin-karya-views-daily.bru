@@ -1,0 +1,19 @@
+meta {
+  name: Admin Karya Views Report
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/admin/karya/views/daily?days=7
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminAccessToken}}
+}
+
+docs {
+  # GET /api/v1/admin/karya/views/daily?days=7|30
+  Tren harian + ranking karya published (halaman /karya/views console). 2 query/request.
+}

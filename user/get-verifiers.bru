@@ -5,12 +5,14 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/api/v1/users/verifiers
+  url: {{baseUrl}}/api/v1/users/verifiers?limit=50
   body: none
   auth: none
 }
 
 docs {
-  Daftar verifikator (role reviewer) untuk apresiasi di Tentang → Tim Kami.
-  Publik, tanpa auth. Wire: username, display_name, avatar_url.
+  Daftar verifikator (role reviewer) untuk apresiasi di Tim Kami.
+  User dengan is_team = true dikecualikan agar tidak duplikat role dengan Tim Kami.
+  Publik, tanpa auth. Cursor: `cursor` = id baris terakhir (urut display_name).
+  Wire: username, display_name, avatar_url, next_cursor, has_more.
 }

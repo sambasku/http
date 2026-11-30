@@ -1,0 +1,18 @@
+docs {
+Catat seen circle Jinye (idempotent). Own Jinye no-op.
+}
+
+meta {
+  name: Record Jinye View
+  seq: 34
+}
+
+post {
+  url: {{baseUrl}}/api/v1/jinye/{{jinye_id}}/views
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}

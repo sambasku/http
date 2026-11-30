@@ -1,0 +1,32 @@
+docs {
+GET /api/v1/voice/turn-creds - mint kredensial coturn time-limited (ICE relay).
+
+Wajib Bearer. Response data: urls[], username, credential, ttl (86400).
+Jangan log username/credential. TURN_SECRET kosong → 503 TURN_UNAVAILABLE.
+}
+
+meta {
+  name: Mint TURN Credentials
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/voice/turn-creds
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("200 + urls/username/credential/ttl", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data.urls).to.be.an("array").and.have.lengthOf.at.least(1);
+    expect(res.body.data.username).to.be.a("string").and.not.empty;
+    expect(res.body.data.credential).to.be.a("string").and.not.empty;
+    expect(res.body.data.ttl).to.equal(86400);
+  });
+}

@@ -1,0 +1,47 @@
+docs {
+Daftar pemilih satu target (publik, tanpa login).
+
+200:
+
+    {
+      "success": true,
+      "data": [
+        {
+          "id": "01J...",
+          "username": "nama",
+          "display_name": "Nama",
+          "avatar_url": null,
+          "value": 1,
+          "created_at": "2026-11-28T00:00:00.000Z"
+        }
+      ],
+      "meta": { "limit": 20, "next_cursor": null, "has_more": false }
+    }
+
+`value` 1 = sudah pas, -1 = perlu dicek ulang. Tanpa email.
+Cursor = id vote halaman sebelumnya. 400 type/cursor tidak dikenal.
+Target tanpa vote tetap 200 dengan data kosong.
+429 lebih dari 100 request/menit per IP.
+}
+
+meta {
+  name: Get Vote Voters
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/votes/voters?target_type=meaning&target_id={{meaning_id}}&limit=20
+}
+
+tests {
+  test("200 daftar pemilih tanpa email", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data).to.be.an("array");
+    expect(res.body.meta.limit).to.equal(20);
+    if (res.body.data.length > 0) {
+      expect(res.body.data[0]).to.not.have.property("email");
+      expect(res.body.data[0].value).to.be.oneOf([1, -1]);
+    }
+  });
+}

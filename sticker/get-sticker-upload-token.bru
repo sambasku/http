@@ -1,0 +1,19 @@
+docs {
+Token direct upload ImageKit untuk custom stiker folder /stickers/custom (66-api-sticker-favorites-custom.md).
+200 sukses: { success: true, data: { token, signature, expire, public_key, upload_endpoint } }
+401 tanpa token, 503 storage belum dikonfigurasi.
+}
+
+meta {
+  name: Get Sticker Upload Token
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/stickers/upload-token
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{contributor_access_token}}
+}

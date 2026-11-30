@@ -1,0 +1,17 @@
+meta {
+  name: Record Layanan View (public)
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/layanan/{{layananSlug}}/view
+  body: none
+  auth: none
+}
+
+docs {
+  # POST /api/v1/layanan/:slug/view
+  Catat view detail layanan (web + mobile saat detail dibuka).
+  Slug tak dikenal / unpublished = no-op tetap 200.
+  Unik per pembaca per hari WIB.
+}

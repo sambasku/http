@@ -1,0 +1,19 @@
+meta {
+  name: Admin Layanan Views Report
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/admin/layanan/views/daily?days=7
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminAccessToken}}
+}
+
+docs {
+  # GET /api/v1/admin/layanan/views/daily?days=7|30
+  Tren harian + ranking layanan published (halaman /layanan/views console). 2 query/request.
+}

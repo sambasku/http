@@ -1,0 +1,29 @@
+docs {
+Buat custom stiker privat (<slug>-<ulid>) milik user login (66-api-sticker-favorites-custom.md).
+201 sukses: { success: true, data: StickerPublicWire }
+400 validasi / kuota penuh (CUSTOM_STICKER_LIMIT_REACHED), 401 tanpa token.
+}
+
+meta {
+  name: Create My Custom Sticker
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/v1/stickers/mine
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{contributor_access_token}}
+}
+
+body:json {
+  {
+    "name": "Kopi Pagi",
+    "image_url": "https://ik.imagekit.io/demo/stickers/custom/sample.webp",
+    "provider_file_id": "ik_file_123",
+    "play_once": false
+  }
+}

@@ -1,0 +1,26 @@
+meta {
+  name: admin-word-of-day-put
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{baseUrl}}/api/v1/admin/word-of-day
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "date": "2026-09-21",
+    "word_id": "01HXYZABCDEF1234567890"
+  }
+}
+
+docs {
+  Override manual kata hari ini (tanggal WIB).
+}

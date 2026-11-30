@@ -21,6 +21,9 @@ body:json {
     "row": 0,
     "w": 1,
     "h": 1,
+    "days": 7,
+    "starts_on": "2026-11-22",
+    "confirmation_phone": "6281234567890",
     "frames": [
       {
         "media_type": "image",
@@ -35,5 +38,5 @@ body:json {
 }
 
 docs {
-  Pesan slot 1x1. Butuh login. 201 atau 409 SLOT_TAKEN.
+  Pesan slot 1x1. Butuh login. Wajib: starts_on (YYYY-MM-DD, >= hari ini WIB), confirmation_phone (62… atau 60…), days 1-30. 201 atau 409 SLOT_TAKEN.
 }

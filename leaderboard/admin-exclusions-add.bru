@@ -1,0 +1,26 @@
+meta {
+  name: Admin leaderboard exclusions add
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/v1/admin/leaderboard/exclusions
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "user_id": "01USER000000000000000000",
+    "note": "contoh exclude"
+  }
+}
+
+docs {
+  Tambah user ke exclude. Ganti user_id dengan ID valid. Memicu refresh current.json bila storage aktif.
+}

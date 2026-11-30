@@ -1,0 +1,19 @@
+docs {
+Soft-delete custom stiker milik user login (66-api-sticker-favorites-custom.md).
+200 sukses: { success: true, data: null }
+401 tanpa token, 404 tidak ada atau bukan milik user.
+}
+
+meta {
+  name: Delete My Custom Sticker
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/stickers/mine/{{sticker_id}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{contributor_access_token}}
+}

@@ -1,8 +1,8 @@
 docs {
-Upload / ganti avatar user login. Multipart field `file`.
+Upload / ganti avatar user login. Multipart field `file`, opsional `visibility` (`public` | `owner_only`, default `public`, mobile#402).
 Semua role yang sudah login. Rate 20/menit.
 Path repo: assets/avatars/<userId>/<ulid>.<ext>.
-Ganti foto = unggah baru lalu hapus file lama (best-effort).
+Ganti foto = unggah baru lalu hapus file lama (best-effort) + catat event aktivitas `user_avatar_updated`.
 
 200 sukses:
 
@@ -33,6 +33,7 @@ auth:bearer {
 
 body:multipart-form {
   file: @file(/tmp/sambasku-avatar-sample.jpg)
+  visibility: public
 }
 
 tests {

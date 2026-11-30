@@ -1,0 +1,23 @@
+meta {
+  name: POST lemma merge
+  type: http
+  seq: 95
+}
+
+post {
+  url: {{baseUrl}}/api/v1/words/lemma-merges
+  body: json
+  auth: bearer
+}
+
+body:json {
+  {
+    "keep_word_id": "{{wordId}}",
+    "merge_word_ids": ["{{mergeWordId}}"],
+    "reason_text": "Variasi penulisan yang sama."
+  }
+}
+
+docs {
+  #318 Gabung entri lemma serupa. Verifikator langsung apply; kontributor pending.
+}

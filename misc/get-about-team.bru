@@ -11,5 +11,7 @@ get {
 }
 
 docs {
-  Daftar Tim Kami (users.is_team). Wire: username, display_name, avatar_url, team_as, team_note.
+  Daftar Tim Kami (users.is_team). Urutan: team_sort_order ASC (null di belakang).
+  Wire: username, display_name (pakai team_full_name jika terisi, fallback display_name akun),
+  team_full_name, avatar_url, team_as (peran singkat), team_note (max 5 baris, newline).
 }

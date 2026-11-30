@@ -1,0 +1,21 @@
+meta {
+  name: List my Baleho placements
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/baleho/placements/mine
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  Auth wajib. Response items: funnel (impressions/taps/actions/action_success/action_fail),
+  rasio (ctr_percent/action_rate_percent/success_rate_percent), biaya (quoted_amount/cpm_idr/cpc_idr),
+  daily[] 7 hari WIB.
+}

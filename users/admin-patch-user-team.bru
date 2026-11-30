@@ -1,0 +1,32 @@
+meta {
+  name: admin-patch-user-team
+  type: http
+  seq: 20
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/admin/users/{{adminUserId}}/team
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminAccessToken}}
+}
+
+body:json {
+  {
+    "is_team": true,
+    "team_full_name": "Ibnul Mutaki",
+    "team_as": "Developer",
+    "team_note": "Merawat API kamus\nReview kontribusi",
+    "team_sort_order": 10
+  }
+}
+
+docs {
+  Kurasi Tim Kami per user (admin/root). Body opsional: is_team,
+  team_full_name (max 200; jika diisi jadi nama utama di Tim Kami),
+  team_as (max 200), team_note (max 5 baris, newline),
+  team_sort_order (integer >= 0 atau null).
+}

@@ -1,0 +1,46 @@
+docs {
+Ubah visibilitas event riwayat foto profil milik sendiri (mobile#402).
+Hanya pemilik event dengan kind `user_avatar_updated` yang bisa mengubah.
+Body JSON: `{ "visibility": "public" | "owner_only" }`.
+
+200 sukses:
+
+    {
+      "success": true,
+      "data": {
+        "id": "01...",
+        "visibility": "owner_only"
+      }
+    }
+
+403 FORBIDDEN jika bukan pemilik event.
+404 ACTIVITY_EVENT_NOT_FOUND jika event tidak ada atau hidden.
+400 UNSUPPORTED_ACTIVITY_VISIBILITY jika kind event tidak mendukung ubah visibilitas.
+}
+
+meta {
+  name: Patch Activity Visibility
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/activity/{{activity_event_id}}/visibility
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+  {
+    "visibility": "owner_only"
+  }
+}
+
+tests {
+  test("200 diperbarui atau 404/400 untuk ID dummy", () => {
+    expect([200, 400, 404]).to.include(res.status);
+  });
+}

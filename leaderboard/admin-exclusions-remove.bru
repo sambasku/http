@@ -1,0 +1,19 @@
+meta {
+  name: Admin leaderboard exclusions remove
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/admin/leaderboard/exclusions/{{leaderboardExcludeUserId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  Hapus user dari exclude. Akun sistem bawaan tidak bisa dihapus (403).
+}

@@ -1,0 +1,19 @@
+meta {
+  name: admin-list-profile-covers
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/admin/profile-covers?variant=tab
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+docs {
+  Riwayat cover per varian (tab | public | wotd | layanan). Admin/root.
+}

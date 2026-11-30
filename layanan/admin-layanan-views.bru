@@ -1,0 +1,19 @@
+meta {
+  name: Admin Layanan Views Totals
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/admin/layanan/views?days=30
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminAccessToken}}
+}
+
+docs {
+  # GET /api/v1/admin/layanan/views?days=
+  Total view unik per layanan (tanpa days = all-time).
+}

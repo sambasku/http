@@ -1,0 +1,19 @@
+docs {
+Tambah stiker ke favorit user login - idempoten (66-api-sticker-favorites-custom.md).
+200 sukses: { success: true, data: StickerPublicWire }
+400 kuota penuh (STICKER_FAVORITE_LIMIT_REACHED), 401 tanpa token, 404 stiker tidak aktif/ada.
+}
+
+meta {
+  name: Add Favorite Sticker
+  seq: 2
+}
+
+put {
+  url: {{baseUrl}}/api/v1/stickers/favorites/{{sticker_id}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{contributor_access_token}}
+}

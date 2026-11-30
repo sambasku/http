@@ -17,6 +17,9 @@ docs {
   # GET /api/v1/events/:slug/change-history
   Timeline riwayat perubahan acara - publik, tanpa auth (67-api-change-history-explore.md).
   Terbaru dulu, cursor = id item terakhir. 404 bila slug tidak ada / belum tayang.
+  changes[]: field, label, display_old, display_new; opsional context dan
+  change_kind (added | removed | updated | media_updated). Wilayah area
+  di-resolve ke nama desa/kecamatan, bukan ID mentah.
 }
 
 tests {

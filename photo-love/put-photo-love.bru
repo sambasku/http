@@ -1,0 +1,17 @@
+docs {
+Love foto (login). Idempotent.
+}
+
+meta {
+  name: Put Photo Love
+  seq: 2
+}
+
+put {
+  url: {{baseUrl}}/api/v1/photos/place/{{photoRef}}/love
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}

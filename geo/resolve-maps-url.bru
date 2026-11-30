@@ -1,6 +1,6 @@
 docs {
 POST /api/v1/geo/resolve-maps-url - ubah tautan Google Maps jadi lat/lng
-di dalam Kabupaten Sambas. Publik, rate limit 20/menit per IP.
+valid dari pin di URL. Publik, rate limit 20/menit per IP.
 Tidak memakai Google Places API.
 
 Body:
@@ -19,7 +19,8 @@ Body:
     }
 
 400 error_code: MAPS_URL_INVALID | MAPS_URL_NO_COORDS |
-MAPS_URL_OUT_OF_BOUNDS | MAPS_URL_RESOLVE_FAILED | VALIDATION_ERROR
+MAPS_URL_OUT_OF_BOUNDS (require_sambas_bounds) |
+MAPS_URL_RESOLVE_FAILED | VALIDATION_ERROR
 }
 
 meta {
@@ -41,7 +42,7 @@ body:json {
 }
 
 tests {
-  test("200 + koordinat Sambas", () => {
+  test("200 + koordinat valid", () => {
     expect(res.status).to.equal(200);
     expect(res.body.success).to.equal(true);
     expect(res.body.data.lat).to.be.closeTo(1.36, 0.001);

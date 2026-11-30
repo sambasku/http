@@ -1,0 +1,19 @@
+meta {
+  name: Admin Karya Views Totals
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/admin/karya/views?days=30
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminAccessToken}}
+}
+
+docs {
+  # GET /api/v1/admin/karya/views?days=
+  Total view unik per karya (tanpa days = all-time).
+}

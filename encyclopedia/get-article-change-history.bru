@@ -1,0 +1,35 @@
+meta {
+  name: Get Article Change History (public)
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/api/v1/encyclopedia/articles/{{article_slug}}/change-history?limit=20
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  article_slug: sejarah-istana-alwatzikhoebillah
+}
+
+docs {
+  # GET /api/v1/encyclopedia/articles/:slug/change-history
+  Timeline riwayat perubahan artikel ensiklopedia - publik, tanpa auth
+  (53-api-ensiklopedia.md). Terbaru dulu, cursor = id item terakhir.
+  404 bila slug tidak ada / belum tayang.
+  changes[]: field, label, display_old, display_new; opsional change_kind
+  (added | removed | updated | media_updated). Isi markdown tidak di-dump
+  (field body_md_len opaque).
+}
+
+tests {
+  test("200 timeline ATAU 404", function () {
+    expect([200, 404]).to.include(res.status);
+    if (res.status === 200) {
+      expect(res.body.success).to.equal(true);
+      expect(res.body.data).to.be.an("array");
+      expect(res.body.meta).to.have.property("has_more");
+    }
+  });
+}

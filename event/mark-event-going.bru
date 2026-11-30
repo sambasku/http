@@ -15,8 +15,8 @@ auth:bearer {
 
 docs {
 # POST /api/v1/events/:id/going
-Tandai berencana datang (login). Idempotent. 400 jika acara dibatalkan
-atau sudah selesai. Rate limit 30/menit per user.
+Tandai kehadiran (login). Idempotent, sebelum atau sesudah tanggal acara.
+400 jika acara dibatalkan. Rate limit 30/menit per user.
 
 Respons: `{ event_id, going_count, viewer_going: true }`.
 }

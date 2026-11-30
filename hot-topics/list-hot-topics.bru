@@ -1,9 +1,10 @@
 docs {
 GET /api/v1/hot-topics - kartu Hot hari ini (G4/G5).
-Publik, tanpa auth. Tiga tab dalam satu response: searched /
-proposed / viewed. Limit 1-10 (default 10) per tab.
-searched/proposed: jendela 24 jam + backfill 7 hari.
-viewed: hari WIB ini + backfill 7 hari kalender.
+Publik, tanpa auth. Empat tab dalam satu response: searched /
+proposed / viewed / check. Limit 1-10 (default 10) per tab.
+searched/proposed/check: jendela 24 jam + backfill 7 hari.
+viewed: hari ini + kemarin WIB (≈24 jam, data per-hari) + backfill 7 hari.
+check: makna published dengan downvote aktif (value=-1).
 
 200:
 
@@ -25,7 +26,22 @@ viewed: hari WIB ini + backfill 7 hari kalender.
           "meta": { "in_window": 1, "backfilled": 0, "backfill_used": false }
         },
         "proposed": { "items": [], "meta": { "in_window": 0, "backfilled": 0, "backfill_used": false } },
-        "viewed": { "items": [], "meta": { "in_window": 0, "backfilled": 0, "backfill_used": false } }
+        "viewed": { "items": [], "meta": { "in_window": 0, "backfilled": 0, "backfill_used": false } },
+        "check": {
+          "items": [
+            {
+              "kind": "meaning_downvote",
+              "meaning_id": "01…",
+              "word_id": "01…",
+              "lemma": "makatn",
+              "definition_preview": "makan",
+              "downvotes": 2,
+              "last_downvoted_at": "…",
+              "in_window": true
+            }
+          ],
+          "meta": { "in_window": 1, "backfilled": 0, "backfill_used": false }
+        }
       }
     }
 
@@ -44,13 +60,14 @@ get {
 }
 
 tests {
-  test("200 + tiga tab + meta", () => {
+  test("200 + empat tab + meta", () => {
     expect(res.status).to.equal(200);
     expect(res.body.success).to.equal(true);
     expect(res.body.data).to.have.property('searched');
     expect(res.body.data).to.have.property('proposed');
     expect(res.body.data).to.have.property('viewed');
-    for (const tab of ['searched', 'proposed', 'viewed']) {
+    expect(res.body.data).to.have.property('check');
+    for (const tab of ['searched', 'proposed', 'viewed', 'check']) {
       expect(res.body.data[tab].items).to.be.an('array');
       expect(res.body.data[tab].items.length).to.be.at.most(10);
       expect(res.body.data[tab].meta).to.have.property('in_window');

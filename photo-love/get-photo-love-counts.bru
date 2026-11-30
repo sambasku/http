@@ -1,0 +1,13 @@
+docs {
+Batch count love. refs dipisah koma (max 50).
+}
+
+meta {
+  name: Get Photo Love Counts
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/photos/love-counts?kind=place&refs={{photoRef}}
+  auth: none
+}

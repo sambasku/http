@@ -1,0 +1,15 @@
+meta {
+  name: get-about-profile-covers
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/about/profile-covers
+  body: none
+  auth: none
+}
+
+docs {
+  Cover profil global aktif: tab_url, public_url, wotd_url, dan layanan_url (nullable). Cache-Control ~5 menit.
+}
