@@ -1,0 +1,21 @@
+meta {
+  name: Voice moderate kick
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/v1/voice/moderate/kick
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "identity": "{{targetUserId}}"
+  }
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Voice moderate mute
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/v1/voice/moderate/mute
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "identity": "{{targetUserId}}"
+  }
+}
