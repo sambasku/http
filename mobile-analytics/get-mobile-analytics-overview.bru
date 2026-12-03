@@ -1,0 +1,37 @@
+docs {
+Analitik mobile GA4 (property Firebase). Hanya admin & root.
+
+GET /api/v1/admin/mobile-analytics/:section
+section: overview | events | screens | audience
+Query range: 7d | 28d (default) | 90d | custom (start & end YYYY-MM-DD).
+
+Respon mobile: status ok | empty | not_configured | error (HTTP 200).
+totals.avg_session_duration_sec = GA4 averageSessionDuration (detik).
+
+Env: MOBILE_GA4_PROPERTY_ID + GOOGLE_ANALYTICS_SA_*.
+Dev: WEB_ANALYTICS_FAKE=true.
+}
+
+meta {
+  name: Get Mobile Analytics Overview
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/admin/mobile-analytics/overview?range=28d
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+tests {
+  test("status 200 + section overview", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data.section).to.equal('overview');
+    expect(res.body.data.mobile).to.be.an('object');
+  });
+}

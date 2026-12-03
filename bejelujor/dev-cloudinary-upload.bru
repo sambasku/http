@@ -1,0 +1,45 @@
+docs {
+Uji unggah foto privat Bejelujor ke Cloudinary (type=authenticated).
+Hanya non-production. Wajib login (semua role). Maks 512 KB, JPEG/PNG/WebP (dicek magic bytes).
+public_id = bejelujor/_devtool/{user_id}/{id}. download_url berlaku 600 detik.
+413 FOTO_TERLALU_BESAR, 400 VALIDATION_ERROR, 503 CLOUDINARY_UNAVAILABLE.
+}
+
+meta {
+  name: Dev Cloudinary Upload
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/bejelujor/dev/cloudinary/uploads
+  body: multipartForm
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:multipart-form {
+  file: @file(/tmp/sambasku-bejelujor-sample.jpg)
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("bejelujorDevUploadId", res.body.data.id);
+    bru.setVar("bejelujorDevUploadFormat", res.body.data.format);
+  }
+}
+
+tests {
+  test("201 terunggah ATAU 503 belum dikonfigurasi", () => {
+    expect([201, 503]).to.include(res.status);
+    if (res.status === 201) {
+      expect(res.body.data.public_id).to.contain('bejelujor/_devtool/');
+      expect(res.body.data.download_url).to.contain('/image/download');
+      expect(res.body.data.expires_in).to.equal(600);
+    } else {
+      expect(res.body.error_code).to.equal('CLOUDINARY_UNAVAILABLE');
+    }
+  });
+}

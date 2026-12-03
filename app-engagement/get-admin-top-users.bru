@@ -1,0 +1,26 @@
+docs {
+GET /api/v1/admin/app-engagement/top-users?days=28&sort=sessions&limit=25
+Admin/root only. Ranking user login (bukan guest).
+}
+
+meta {
+  name: Get Admin App Engagement Top Users
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/admin/app-engagement/top-users?days=28&sort=sessions&limit=25
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+tests {
+  test("status 200", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.data.users).to.be.an("array");
+  });
+}

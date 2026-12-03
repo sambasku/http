@@ -1,0 +1,26 @@
+docs {
+Tarik perubahan silsilah online sejak rev 0 (semua baris).
+Jalankan "Sync Create" dulu. Balasan memuat rev, my_role, has_more, next_since.
+}
+
+meta {
+  name: Sync Pull (changes)
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/bejelujor/trees/01M8W5VQPS3ZH7CXTYSX4WFVWC/changes?since=0
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+tests {
+  test("200 dengan my_role owner", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.data.my_role).to.equal("owner");
+  });
+}

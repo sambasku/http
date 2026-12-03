@@ -1,0 +1,19 @@
+docs {
+  Catat view detail karya (unik per pembaca per hari WIB).
+}
+
+meta {
+  name: Post Karya View
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/karya/{{karyaSlug}}/view
+  body: none
+  auth: none
+}
+
+headers {
+  x-device-id: bruno-karya-view
+}

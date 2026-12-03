@@ -1,0 +1,27 @@
+docs {
+  Catat tap tautan akses karya (unik per pembaca per jenis per hari WIB).
+  Soft auth: device id atau login.
+}
+
+meta {
+  name: Post Karya Access Click
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/karya/{{karyaSlug}}/access-click
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-device-id: bruno-karya-access-click
+}
+
+body:json {
+  {
+    "access_kind": "listen"
+  }
+}

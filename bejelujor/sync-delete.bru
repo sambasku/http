@@ -1,0 +1,25 @@
+docs {
+Hapus silsilah online untuk semua anggota (owner saja).
+Setelah ini "Sync Pull" balas 404 TREE_NOT_FOUND. Jalankan "Sync Create" lagi untuk mengulang.
+}
+
+meta {
+  name: Sync Delete (tree)
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/bejelujor/trees/01M8W5VQPS3ZH7CXTYSX4WFVWC
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+tests {
+  test("200 terhapus", () => {
+    expect(res.status).to.equal(200);
+  });
+}

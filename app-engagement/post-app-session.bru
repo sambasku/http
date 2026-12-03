@@ -1,0 +1,43 @@
+docs {
+Ingest sesi foreground app (first-party analytics).
+POST /api/v1/app-engagement/sessions
+
+Wajib header X-Device-Id (8-64 char). Auth opsional (user_id dari token).
+Rate: 60/jam per user atau per device + IP tamu.
+
+Body ISO-8601 with timezone, duration_sec 1..28800.
+}
+
+meta {
+  name: Post App Session
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/app-engagement/sessions
+  body: json
+  auth: none
+}
+
+headers {
+  X-Device-Id: {{device_id}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "started_at": "2026-12-01T08:00:00+07:00",
+    "ended_at": "2026-12-01T08:05:00+07:00",
+    "duration_sec": 300,
+    "platform": "android",
+    "app_version": "1.0.0",
+    "app_flavor": "production"
+  }
+}
+
+tests {
+  test("status 200 + id", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.data.id).to.be.a("string");
+  });
+}

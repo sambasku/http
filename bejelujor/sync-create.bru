@@ -1,0 +1,49 @@
+docs {
+Jadikan silsilah online: snapshot kecil (2 orang, 1 keluarga, 1 anak).
+Jalankan sekali. Kalau diulang, balasannya 409 TREE_EXISTS (itu benar).
+Hapus dulu dengan "Sync Delete" kalau mau mengulang dari awal.
+}
+
+meta {
+  name: Sync Create (snapshot)
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/bejelujor/trees
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+  {
+    "tree": { "id": "01M8W5VQPS3ZH7CXTYSX4WFVWC", "title": "Uji Sync Bruno" },
+    "persons": [
+      { "id": "01M8W5VQPSG4RV0YKG9CYKY8X7", "name": "Pak A", "sex": "M", "is_living": 0, "notes": null, "updated_at": "2026-12-03T00:00:00.000Z" },
+      { "id": "01M8W5VQPSHSVSB10GSVANRZPB", "name": "Anak B", "sex": "F", "is_living": 1, "notes": null, "updated_at": "2026-12-03T00:00:00.000Z" }
+    ],
+    "families": [
+      { "id": "01M8W5VQPSTN0JJBG4MA29R3CC", "partner1_id": "01M8W5VQPSG4RV0YKG9CYKY8X7", "partner2_id": null, "relation_status": null, "updated_at": "2026-12-03T00:00:00.000Z" }
+    ],
+    "family_children": [
+      { "family_id": "01M8W5VQPSTN0JJBG4MA29R3CC", "person_id": "01M8W5VQPSHSVSB10GSVANRZPB", "pedigree": "birth", "sort_order": 0 }
+    ],
+    "events": []
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("bejelujorSyncTreeId", res.body.data.id);
+  }
+}
+
+tests {
+  test("201 atau 409 TREE_EXISTS", () => {
+    expect([201, 409]).to.include(res.status);
+  });
+}

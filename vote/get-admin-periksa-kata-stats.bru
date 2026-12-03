@@ -1,0 +1,26 @@
+docs {
+Ringkasan Periksa Kata: makna/lemma diverifikasi Voting Warga, antrean, tren.
+}
+
+meta {
+  name: Admin Periksa Kata Stats
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/v1/admin/periksa-kata/stats?days=28
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+tests {
+  test("200 stats", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data.summary).to.be.an("object");
+    expect(res.body.data.daily_verified).to.be.an("array");
+  });
+}

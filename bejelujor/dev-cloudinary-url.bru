@@ -1,0 +1,30 @@
+docs {
+Link unduh baru (600 detik) untuk unggahan dev milik user login.
+Jalankan "Dev Cloudinary Upload" dulu. format: jpg | png | webp (default jpg).
+}
+
+meta {
+  name: Dev Cloudinary Download URL
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/bejelujor/dev/cloudinary/uploads/{{bejelujorDevUploadId}}/url?format={{bejelujorDevUploadFormat}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  format: {{bejelujorDevUploadFormat}}
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+tests {
+  test("200 dengan download_url", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.data.download_url).to.contain('/image/download');
+  });
+}

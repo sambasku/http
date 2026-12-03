@@ -1,0 +1,25 @@
+docs {
+Hapus unggahan dev milik user login dari Cloudinary (destroy + invalidate).
+Jalankan "Dev Cloudinary Upload" dulu.
+}
+
+meta {
+  name: Dev Cloudinary Delete
+  seq: 3
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/bejelujor/dev/cloudinary/uploads/{{bejelujorDevUploadId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+tests {
+  test("200 terhapus", () => {
+    expect(res.status).to.equal(200);
+  });
+}

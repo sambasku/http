@@ -1,0 +1,41 @@
+docs {
+Kirim satu op: ubah nama "Pak A". op_id tetap, jadi kirim ulang tidak menaikkan rev.
+Jalankan "Sync Create" dulu.
+}
+
+meta {
+  name: Sync Push (ops)
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/bejelujor/trees/01M8W5VQPS3ZH7CXTYSX4WFVWC/ops
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+  {
+    "ops": [
+      {
+        "op_id": "01M8W5VQPSEYTEN7KDF9QG3SMG",
+        "entity": "person",
+        "action": "upsert",
+        "id": "01M8W5VQPSG4RV0YKG9CYKY8X7",
+        "base_rev": 1,
+        "fields": { "name": "Pak A (diubah dari Bruno)" }
+      }
+    ]
+  }
+}
+
+tests {
+  test("200 dan rejected kosong", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.data.rejected).to.be.an("array").that.is.empty;
+  });
+}

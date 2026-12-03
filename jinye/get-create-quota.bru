@@ -1,0 +1,18 @@
+docs {
+GET status kuota buat Jinye (56-api-jinye.md). Wajib login.
+1 create/quote asli per 5 menit; repost polos tidak kena.
+}
+
+meta {
+  name: Get Jinye Create Quota
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/jinye/create-quota
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
