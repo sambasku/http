@@ -1,0 +1,15 @@
+meta {
+  name: Admin list content reports
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/admin/content-reports?status=open&limit=20
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminAccessToken}}
+}

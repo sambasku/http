@@ -1,0 +1,22 @@
+meta {
+  name: Admin resolve content report
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/admin/content-reports/{{contentReportId}}/resolve
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminAccessToken}}
+}
+
+body:json {
+  {
+    "resolution": "dismissed",
+    "note": "tidak melanggar"
+  }
+}
