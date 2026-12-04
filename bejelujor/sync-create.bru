@@ -23,8 +23,8 @@ body:json {
   {
     "tree": { "id": "01M8W5VQPS3ZH7CXTYSX4WFVWC", "title": "Uji Sync Bruno" },
     "persons": [
-      { "id": "01M8W5VQPSG4RV0YKG9CYKY8X7", "name": "Pak A", "sex": "M", "is_living": 0, "notes": null, "updated_at": "2026-12-03T00:00:00.000Z" },
-      { "id": "01M8W5VQPSHSVSB10GSVANRZPB", "name": "Anak B", "sex": "F", "is_living": 1, "notes": null, "updated_at": "2026-12-03T00:00:00.000Z" }
+      { "id": "01M8W5VQPSG4RV0YKG9CYKY8X7", "name": "Pak A", "given": "A", "surname": null, "prefix": "Pak", "suffix": null, "nickname": null, "sex": "M", "is_living": 0, "notes": null, "updated_at": "2026-12-03T00:00:00.000Z" },
+      { "id": "01M8W5VQPSHSVSB10GSVANRZPB", "name": "Anak B", "given": "B", "surname": null, "prefix": null, "suffix": null, "nickname": null, "sex": "F", "is_living": 1, "notes": null, "updated_at": "2026-12-03T00:00:00.000Z" }
     ],
     "families": [
       { "id": "01M8W5VQPSTN0JJBG4MA29R3CC", "partner1_id": "01M8W5VQPSG4RV0YKG9CYKY8X7", "partner2_id": null, "relation_status": null, "updated_at": "2026-12-03T00:00:00.000Z" }
@@ -32,7 +32,9 @@ body:json {
     "family_children": [
       { "family_id": "01M8W5VQPSTN0JJBG4MA29R3CC", "person_id": "01M8W5VQPSHSVSB10GSVANRZPB", "pedigree": "birth", "sort_order": 0 }
     ],
-    "events": [],
+    "events": [
+      { "id": "01M8W5VQPSEVENT00000000001", "person_id": "01M8W5VQPSG4RV0YKG9CYKY8X7", "family_id": null, "type": "birt", "date_text": null, "date_kind": "exact", "date_from": "1950-01-15", "date_to": null, "place": "Pontianak", "updated_at": "2026-12-03T00:00:00.000Z" }
+    ],
     "person_appellations": [
       { "id": "01M8W5VQPSAPELL0000000001", "person_id": "01M8W5VQPSG4RV0YKG9CYKY8X7", "value": "Paklong", "sort_order": 0, "updated_at": "2026-12-03T00:00:00.000Z" }
     ]
