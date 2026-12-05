@@ -1,0 +1,41 @@
+meta {
+  name: Admin Update Entry
+  seq: 16
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/admin/tutur-adat/entries/{{tutur_adat_entry_id}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+{
+  "title": "Entri Admin Bruno (diedit)",
+  "body_md": "Isi entri diupdate dari admin via Bruno.",
+  "category_id": "serapah",
+  "tags": ["bruno", "edit"],
+  "status": "published",
+  "change_note": "Perbaikan salinan via Bruno"
+}
+}
+
+docs {
+# PATCH /api/v1/admin/tutur-adat/entries/:id
+Ubah entri. `status` opsional: draft | published | archived.
+}
+
+tests {
+  test("200 + success", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+  });
+}
+
+vars:pre-request {
+  tutur_adat_entry_id: ganti-dengan-id-entri
+}

@@ -1,0 +1,33 @@
+meta {
+  name: Get Entry by Slug (public)
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/tutur-adat/entries/{{tutur_adat_entry_slug}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  tutur_adat_entry_slug: ganti-dengan-slug-entri
+}
+
+docs {
+# GET /api/v1/tutur-adat/entries/:slug
+Detail entri published. Auth opsional (untuk konteks user bila login).
+}
+
+tests {
+  test("200 detail", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data).to.have.property('slug');
+  });
+}
+
+script:post-response {
+  if (res.body?.data?.id) {
+    bru.setVar('tutur_adat_entry_id', res.body.data.id);
+  }
+}

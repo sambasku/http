@@ -1,0 +1,43 @@
+meta {
+  name: Create Comment
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/v1/tutur-adat/entries/{{tutur_adat_entry_id}}/comments
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+{
+  "body": "Komentar uji dari Bruno Tutur Adat."
+}
+}
+
+vars:pre-request {
+  tutur_adat_entry_id: ganti-dengan-id-entri
+}
+
+docs {
+# POST /api/v1/tutur-adat/entries/:id/comments
+Kirim komentar (post-moderation: langsung published).
+Opsional: `parent_id`, `image_url` (https). Rate limit 30/jam.
+}
+
+tests {
+  test("201 + published", () => {
+    expect(res.status).to.equal(201);
+    expect(res.body.success).to.equal(true);
+  });
+}
+
+script:post-response {
+  if (res.body?.data?.id) {
+    bru.setVar('tutur_adat_comment_id', res.body.data.id);
+  }
+}

@@ -1,0 +1,38 @@
+meta {
+  name: Admin Resolve Report
+  seq: 19
+}
+
+post {
+  url: {{baseUrl}}/api/v1/admin/tutur-adat/reports/{{tutur_adat_report_id}}/resolve
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+{
+  "resolution": "dismissed",
+  "resolution_note": "Tidak melanggar setelah dicek."
+}
+}
+
+docs {
+# POST /api/v1/admin/tutur-adat/reports/:id/resolve
+`resolution`: dismissed | taken_down.
+`taken_down` menutup laporan dan menarik konten target.
+}
+
+tests {
+  test("200 + success", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+  });
+}
+
+vars:pre-request {
+  tutur_adat_report_id: ganti-dengan-id-laporan
+}

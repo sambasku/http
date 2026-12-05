@@ -1,0 +1,28 @@
+meta {
+  name: Search Entries (public)
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/tutur-adat/entries/search?q=serapah&limit=20
+  body: none
+  auth: none
+}
+
+params:query {
+  q: serapah
+  limit: 20
+}
+
+docs {
+# GET /api/v1/tutur-adat/entries/search
+Cari entri tayang (FTS trigram). `q` wajib, `limit` 1..50 (default 20).
+}
+
+tests {
+  test("200 + items", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data).to.have.property('items');
+  });
+}

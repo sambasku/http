@@ -1,0 +1,40 @@
+meta {
+  name: List Entries (public)
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/tutur-adat/entries?limit=20
+  body: none
+  auth: none
+}
+
+params:query {
+  ~category_id: serapah
+  ~tag: pantan
+  ~q: 
+  ~cursor: 
+  limit: 20
+}
+
+docs {
+# GET /api/v1/tutur-adat/entries
+Daftar entri tayang. Filter: `category_id` (slug), `tag` (slug/koma),
+`q`, `cursor`, `limit` 1..50 (default 20).
+}
+
+tests {
+  test("200 + items", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data).to.have.property('items');
+  });
+}
+
+script:post-response {
+  const items = res.body?.data?.items;
+  if (Array.isArray(items) && items.length > 0) {
+    if (items[0].slug) bru.setVar('tutur_adat_entry_slug', items[0].slug);
+    if (items[0].id) bru.setVar('tutur_adat_entry_id', items[0].id);
+  }
+}

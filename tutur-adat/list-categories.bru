@@ -1,0 +1,22 @@
+meta {
+  name: List Categories (public)
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/tutur-adat/categories
+  body: none
+  auth: none
+}
+
+docs {
+# GET /api/v1/tutur-adat/categories
+Katalog kategori Tutur Adat published (seed: serapah, pantan, punji, lainnya).
+}
+
+tests {
+  test("200 + list", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+  });
+}

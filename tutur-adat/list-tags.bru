@@ -1,0 +1,27 @@
+meta {
+  name: List Tags (public)
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/tutur-adat/tags?q=sambas&limit=10
+  body: none
+  auth: none
+}
+
+params:query {
+  q: sambas
+  limit: 10
+}
+
+docs {
+# GET /api/v1/tutur-adat/tags
+Autocomplete tag. Query: `q` (opsional), `limit` 1..30 (default 10).
+}
+
+tests {
+  test("200 + list", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+  });
+}

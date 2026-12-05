@@ -1,0 +1,32 @@
+meta {
+  name: Admin List Entry Revisions
+  seq: 23
+}
+
+get {
+  url: {{baseUrl}}/api/v1/admin/tutur-adat/entries/{{tutur_adat_entry_id}}/revisions
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+docs {
+# GET /api/v1/admin/tutur-adat/entries/:id/revisions
+Daftar snapshot entri sebelum perubahan (admin/verifikator).
+Terbaru dulu. Cap ~50 di repo.
+}
+
+tests {
+  test("200 + success", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data.items).to.be.an("array");
+  });
+}
+
+vars:pre-request {
+  tutur_adat_entry_id: ganti-dengan-id-entri
+}

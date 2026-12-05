@@ -1,0 +1,48 @@
+meta {
+  name: Submit Report
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/v1/tutur-adat/reports
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+{
+  "target_type": "entry",
+  "target_id": "{{tutur_adat_entry_id}}",
+  "reason_code": "misinformation",
+  "note": "Catatan laporan uji Bruno."
+}
+}
+
+vars:pre-request {
+  tutur_adat_entry_id: ganti-dengan-id-entri
+}
+
+docs {
+# POST /api/v1/tutur-adat/reports
+Laporkan entri atau komentar. Wajib login + consent.
+`target_type`: entry | comment.
+`reason_code`: inappropriate | sexual | harassment | hate_speech |
+misinformation | spam | other. Rate limit 10/jam.
+}
+
+tests {
+  test("201 + success", () => {
+    expect(res.status).to.equal(201);
+    expect(res.body.success).to.equal(true);
+  });
+}
+
+script:post-response {
+  if (res.body?.data?.id) {
+    bru.setVar('tutur_adat_report_id', res.body.data.id);
+  }
+}

@@ -1,0 +1,47 @@
+meta {
+  name: Admin Create Entry
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/api/v1/admin/tutur-adat/entries
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+{
+  "slug": "usulan-bruno-admin",
+  "title": "Entri Admin Bruno",
+  "body_md": "Isi entri dibuat langsung dari admin via Bruno.",
+  "category_id": "serapah",
+  "tags": ["bruno"],
+  "status": "published"
+}
+}
+
+docs {
+# POST /api/v1/admin/tutur-adat/entries
+Buat entri langsung (tanpa antrean). `status`: draft | published (default draft).
+`slug` opsional (auto dari title bila kosong).
+}
+
+tests {
+  test("201 + success", () => {
+    expect(res.status).to.equal(201);
+    expect(res.body.success).to.equal(true);
+  });
+}
+
+script:post-response {
+  if (res.body?.data?.id) {
+    bru.setVar('tutur_adat_entry_id', res.body.data.id);
+  }
+  if (res.body?.data?.slug) {
+    bru.setVar('tutur_adat_entry_slug', res.body.data.slug);
+  }
+}

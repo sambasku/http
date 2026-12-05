@@ -1,0 +1,32 @@
+meta {
+  name: List Comments (public)
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/api/v1/tutur-adat/entries/{{tutur_adat_entry_id}}/comments?limit=20
+  body: none
+  auth: none
+}
+
+params:query {
+  ~cursor: 
+  limit: 20
+}
+
+vars:pre-request {
+  tutur_adat_entry_id: ganti-dengan-id-entri
+}
+
+docs {
+# GET /api/v1/tutur-adat/entries/:id/comments
+Daftar komentar tayang (cursor). Auth opsional.
+}
+
+tests {
+  test("200 + items", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data).to.have.property('items');
+  });
+}

@@ -1,0 +1,44 @@
+meta {
+  name: Submit Contribution
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/v1/tutur-adat/contributions
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+{
+  "kind": "new",
+  "title": "Usulan Tutur Adat Bruno",
+  "body_md": "Isi singkat usulan dari Bruno collection untuk uji Tutur Adat.",
+  "category_id": "serapah",
+  "tags": ["bruno"]
+}
+}
+
+docs {
+# POST /api/v1/tutur-adat/contributions
+Kirim usulan entri baru (`kind=new`) atau perbaikan (`kind=edit` + `entry_id`).
+Wajib login + consent + client. Rate limit 3/jam.
+Verifikator+ bisa publish langsung.
+}
+
+tests {
+  test("201 + success", () => {
+    expect(res.status).to.equal(201);
+    expect(res.body.success).to.equal(true);
+  });
+}
+
+script:post-response {
+  if (res.body?.data?.id) {
+    bru.setVar('tutur_adat_contribution_id', res.body.data.id);
+  }
+}

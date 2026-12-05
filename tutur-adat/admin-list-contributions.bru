@@ -1,0 +1,40 @@
+meta {
+  name: Admin List Contributions
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/api/v1/admin/tutur-adat/contributions?status=pending&limit=20
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+params:query {
+  status: pending
+  ~cursor: 
+  limit: 20
+}
+
+docs {
+# GET /api/v1/admin/tutur-adat/contributions
+Antrean usulan. Filter `status`: pending | needs_revision | approved | rejected.
+}
+
+tests {
+  test("200 + items", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data).to.have.property('items');
+  });
+}
+
+script:post-response {
+  const items = res.body?.data?.items;
+  if (Array.isArray(items) && items.length > 0 && items[0].id) {
+    bru.setVar('tutur_adat_contribution_id', items[0].id);
+  }
+}

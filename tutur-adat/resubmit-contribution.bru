@@ -1,0 +1,40 @@
+meta {
+  name: Resubmit Contribution
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/tutur-adat/contributions/{{tutur_adat_contribution_id}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+{
+  "title": "Usulan Tutur Adat Bruno (revisi)",
+  "body_md": "Isi direvisi setelah catatan admin.",
+  "category_id": "serapah",
+  "tags": ["bruno", "revisi"]
+}
+}
+
+docs {
+# PATCH /api/v1/tutur-adat/contributions/:id
+Kirim ulang usulan berstatus `needs_revision`. Status kembali `pending`.
+}
+
+tests {
+  test("200 + pending", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data.status).to.equal('pending');
+  });
+}
+
+vars:pre-request {
+  tutur_adat_contribution_id: ganti-dengan-id-usulan
+}

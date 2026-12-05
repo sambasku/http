@@ -51,6 +51,7 @@ image/                    # upload-token ImageKit + POST /images (GitHub sambask
 users/                    # profil publik, activity, avatar
 contribution/             # antrean review: list, detail, approve, reject, correct + my detail
 event/                    # acara: CRUD admin, list publik, usulan (anon ok) + moderasi
+tutur-adat/               # tutur adat: list/search/detail, usulan, komentar, laporan + admin
 search-miss/              # pencarian kosong + dismiss admin
 bookmark/                 # toggle + daftar bookmark
 vote/                     # toggle, counts, my, history, deck + admin votes

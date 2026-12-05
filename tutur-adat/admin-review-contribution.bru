@@ -1,0 +1,39 @@
+meta {
+  name: Admin Review Contribution
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/api/v1/admin/tutur-adat/contributions/{{tutur_adat_contribution_id}}/review
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+{
+  "decision": "approve"
+}
+}
+
+docs {
+# POST /api/v1/admin/tutur-adat/contributions/:id/review
+`decision`: approve | needs_revision | reject.
+Untuk revisi isi `revision_note`; untuk tolak isi
+`reject_reason_code` / `reject_reason_text`.
+Approve kind=new menulis activity `tutur_adat_published`.
+}
+
+tests {
+  test("200 + success", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+  });
+}
+
+vars:pre-request {
+  tutur_adat_contribution_id: ganti-dengan-id-usulan
+}

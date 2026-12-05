@@ -1,0 +1,39 @@
+meta {
+  name: Set Entry Claps
+  seq: 22
+}
+
+put {
+  url: {{baseUrl}}/api/v1/tutur-adat/entries/{{tutur_adat_entry_id}}/claps
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+{
+  "count": 3
+}
+}
+
+docs {
+# PUT /api/v1/tutur-adat/entries/:id/claps
+Set jumlah clap user (0-50). `0` = hapus baris clap.
+Response: `{ count, clap_total }`. Butuh login + consent + client.
+}
+
+tests {
+  test("200 + success", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data).to.have.property("count");
+    expect(res.body.data).to.have.property("clap_total");
+  });
+}
+
+vars:pre-request {
+  tutur_adat_entry_id: ganti-dengan-id-entri
+}

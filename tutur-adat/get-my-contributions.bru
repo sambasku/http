@@ -1,0 +1,27 @@
+meta {
+  name: Get My Contributions
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/v1/tutur-adat/me/contributions
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+docs {
+# GET /api/v1/tutur-adat/me/contributions
+Riwayat usulan milik user login.
+}
+
+tests {
+  test("200 + items", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data).to.have.property('items');
+  });
+}

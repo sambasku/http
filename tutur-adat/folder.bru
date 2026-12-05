@@ -1,0 +1,13 @@
+docs {
+Koleksi Tutur Adat (76-api-tutur-adat.md).
+Publik: GET /api/v1/tutur-adat/entries, entries/search, entries/:slug,
+categories, tags, entries/:id/comments.
+Clap: PUT /api/v1/tutur-adat/entries/:id/claps (login).
+Usulan: POST /api/v1/tutur-adat/contributions (login),
+PATCH /api/v1/tutur-adat/contributions/:id (needs_revision),
+GET /api/v1/tutur-adat/me/contributions.
+Komentar: POST /entries/:id/comments; PATCH/DELETE /comments/:id.
+Laporan: POST /api/v1/tutur-adat/reports.
+Admin: /api/v1/admin/tutur-adat/... termasuk revisions list/restore.
+Kategori seed: serapah, pantan, punji, lainnya.
+}
