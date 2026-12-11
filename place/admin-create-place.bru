@@ -23,6 +23,7 @@ body:json {
     "lng": 109.25,
     "short_description": "Place uji dari Bruno.",
     "region_id": "sambas",
+    "alternative_names": ["kraton", "keraton"],
     "status": "published",
     "images": [
       {
@@ -37,4 +38,8 @@ body:json {
 docs {
   # POST /api/v1/admin/places
   Buat place. 409 SLUG_TAKEN bila slug bentrok.
+
+  `alternative_names` (opsional, max 10): nama sehari-hari untuk search
+  publik `GET /api/v1/places?q=` (exact/prefix pada normalized). Response
+  place selalu menyertakan `alternative_names: string[]`.
 }

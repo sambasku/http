@@ -12,6 +12,9 @@ get {
 docs {
   # GET /api/v1/places
   List place `published` (soft-delete disembunyikan). Query: category, type, region_id, q, before, limit. `before` = `next_cursor` halaman sebelumnya.
+
+  `q` juga match nama alternatif (`place_aliases`, exact/prefix) - #451.
+  Tiap item punya `alternative_names: string[]`.
 }
 
 tests {
