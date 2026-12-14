@@ -1,0 +1,34 @@
+docs {
+Buat undangan terarah by username. Ganti username target.
+Jalankan Sync Create dulu. Wajib login sebagai owner.
+}
+
+meta {
+  name: Invite Create Username
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/api/v1/bejelujor/trees/01M8W5VQPS3ZH7CXTYSX4WFVWC/invites
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+  {
+    "role": "editor",
+    "username": "warga.undang"
+  }
+}
+
+tests {
+  test("201 directed invite", () => {
+    expect(res.status).to.be.oneOf([200, 201]);
+    expect(res.body.data.token).to.be.a("string");
+    expect(res.body.data.invitee_user_id).to.be.a("string");
+  });
+}

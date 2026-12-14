@@ -1,0 +1,25 @@
+docs {
+Rev tree saja (poll indikator remote changes). Jalankan "Sync Create" dulu.
+}
+
+meta {
+  name: Sync Rev
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/bejelujor/trees/01M8W5VQPS3ZH7CXTYSX4WFVWC/rev
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+tests {
+  test("200 dengan rev angka", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.data.rev).to.be.a("number");
+  });
+}

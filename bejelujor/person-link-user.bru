@@ -1,0 +1,33 @@
+docs {
+Kaitkan person Pak A ke profil anggota (user_id = akun login).
+Owner/editor saja. 1:1 per pohon. Ganti user_id bila perlu.
+}
+
+meta {
+  name: Person Link User
+  seq: 11
+}
+
+put {
+  url: {{baseUrl}}/api/v1/bejelujor/trees/01M8W5VQPS3ZH7CXTYSX4WFVWC/persons/01M8W5VQPSG4RV0YKG9CYKY8X7/linked-user
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+  {
+    "user_id": "{{user_id}}"
+  }
+}
+
+tests {
+  test("200 linked", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.data.person_id).to.equal("01M8W5VQPSG4RV0YKG9CYKY8X7");
+    expect(res.body.data.user_id).to.be.a("string");
+  });
+}

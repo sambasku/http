@@ -11,8 +11,9 @@ get {
 }
 
 docs {
-  Sponsor untuk splash: usaha_id terisi + tier emas/intan/mustika + jendela aktif
+  Sponsor untuk splash: kind=usaha + usaha_id terisi + logo_url terisi +
+  tier emas/intan/mustika + jendela aktif
   (deleted_at null, since <= hari ini, ends_on null atau >= hari ini).
-  Perak dan sponsor tanpa usaha_id tidak ikut.
-  Item wire: avatar_url (JOIN users), usaha_image_url (JOIN usahas.cover_url).
+  Perak, perorangan, dan sponsor usaha tanpa usaha_id/logo tidak ikut.
+  Item wire: kind, avatar_url (JOIN users), usaha_image_url (JOIN usahas.cover_url).
 }

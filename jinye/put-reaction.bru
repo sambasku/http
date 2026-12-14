@@ -1,0 +1,24 @@
+docs {
+Set atau ganti reaksi Jinye (login). kind: love | haha | wow | sad | support.
+}
+
+meta {
+  name: Put Jinye Reaction
+  seq: 37
+}
+
+put {
+  url: {{baseUrl}}/api/v1/jinye/{{jinye_id}}/reactions
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+  {
+    "kind": "love"
+  }
+}

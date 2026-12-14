@@ -1,0 +1,36 @@
+docs {
+PUT /api/v1/chat/messages/:id/reactions - set / ganti reaksi emoji (#456).
+Bearer wajib. Body { kind }: love|haha|wow|sad|support.
+Response 200 = { counts_by_kind, total, my_kind }. Mirror reaction_summary best-effort.
+}
+
+meta {
+  name: Put Chat Reaction
+  seq: 10
+}
+
+put {
+  url: {{baseUrl}}/api/v1/chat/messages/{{chat_message_id}}/reactions
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{contributor_access_token}}
+}
+
+body:json {
+  {
+    "kind": "love"
+  }
+}
+
+tests {
+  test("200 + summary", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data).to.have.property("counts_by_kind");
+    expect(res.body.data).to.have.property("total");
+    expect(res.body.data.my_kind).to.equal("love");
+  });
+}

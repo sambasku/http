@@ -1,0 +1,18 @@
+docs {
+Daftar reactor komentar (login).
+}
+
+meta {
+  name: List Comment Reactors
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/comment-reactions/{{comment_reaction_target_type}}/{{comment_id}}/reactors
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}

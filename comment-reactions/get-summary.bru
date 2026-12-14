@@ -1,0 +1,15 @@
+docs {
+Ringkasan reaksi komentar (counts + my_kind bila login).
+target_type: comment | article_comment | jinye_comment | place_comment | usaha_comment | cuisine_comment | event_comment | karya_comment | photo_comment | tutur_adat_comment
+}
+
+meta {
+  name: Get Comment Reaction Summary
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/comment-reactions/{{comment_reaction_target_type}}/{{comment_id}}
+  body: none
+  auth: none
+}

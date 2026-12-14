@@ -1,0 +1,25 @@
+docs {
+GET /api/v1/voice/room/summary - ringkasan voice room untuk pengamat chat.
+
+Tanpa auth. Response: room, participant_count, voice_room_enabled, participants[] (user_id, username, display_name, avatar_url).
+}
+
+meta {
+  name: Voice Room Summary
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/voice/room/summary
+  body: none
+  auth: none
+}
+
+tests {
+  test("200 + summary shape", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data.participant_count).to.be.a("number");
+    expect(res.body.data.participants).to.be.an("array");
+  });
+}

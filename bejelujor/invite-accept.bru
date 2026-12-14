@@ -1,0 +1,27 @@
+docs {
+Terima undangan by token. Ganti :token dari Invite Create.
+Wajib login sebagai penerima (match invitee untuk undangan terarah).
+}
+
+meta {
+  name: Invite Accept
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/api/v1/bejelujor/invites/TOKEN_HERE/accept
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+tests {
+  test("200 accept", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.data.tree_id).to.be.a("string");
+    expect(res.body.data.role).to.be.oneOf(["editor", "viewer"]);
+  });
+}

@@ -1,0 +1,18 @@
+docs {
+Hapus reaksi Jinye milik sendiri (login).
+}
+
+meta {
+  name: Delete Jinye Reaction
+  seq: 38
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/jinye/{{jinye_id}}/reactions
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}

@@ -1,0 +1,27 @@
+docs {
+Lepas kaitan profil dari person Pak A.
+Owner/editor saja.
+}
+
+meta {
+  name: Person Unlink User
+  seq: 12
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/bejelujor/trees/01M8W5VQPS3ZH7CXTYSX4WFVWC/persons/01M8W5VQPSG4RV0YKG9CYKY8X7/linked-user
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+tests {
+  test("200 unlinked", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.data.person_id).to.equal("01M8W5VQPSG4RV0YKG9CYKY8X7");
+    expect(res.body.data.user_id).to.equal(null);
+  });
+}

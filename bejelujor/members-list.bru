@@ -1,0 +1,26 @@
+docs {
+Daftar anggota aktif silsilah (username + linked_person_id).
+Jalankan Sync Create dulu. Wajib login sebagai anggota.
+}
+
+meta {
+  name: Members List
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/api/v1/bejelujor/trees/01M8W5VQPS3ZH7CXTYSX4WFVWC/members
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+tests {
+  test("200 members array", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.data.members).to.be.an("array");
+  });
+}

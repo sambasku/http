@@ -12,5 +12,7 @@ get {
 
 docs {
   Daftar Sponsor & Mitra aktif (tabel sponsorships, soft-delete disembunyikan).
-  Item wire: avatar_url (JOIN users), usaha_image_url (JOIN usahas.cover_url).
+  Item wire: kind (perorangan|usaha), avatar_url (JOIN users),
+  usaha_image_url (JOIN usahas.cover_url). kind=usaha wajib logo_url;
+  kind=perorangan foto opsional dan usaha_id selalu null.
 }

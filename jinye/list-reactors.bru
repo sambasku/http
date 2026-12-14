@@ -1,0 +1,18 @@
+docs {
+Daftar pengguna yang bereaksi (login). Query opsional: kind, limit, cursor.
+}
+
+meta {
+  name: List Jinye Reactors
+  seq: 39
+}
+
+get {
+  url: {{baseUrl}}/api/v1/jinye/{{jinye_id}}/reactions/reactors?limit=20
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}

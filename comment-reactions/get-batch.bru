@@ -1,0 +1,14 @@
+docs {
+Batch ringkasan reaksi. targets=type:id,type:id (max 50).
+}
+
+meta {
+  name: Batch Comment Reaction Summaries
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/comment-reactions/batch?targets={{comment_reaction_batch_targets}}
+  body: none
+  auth: none
+}

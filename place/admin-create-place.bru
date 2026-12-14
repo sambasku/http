@@ -24,6 +24,10 @@ body:json {
     "short_description": "Place uji dari Bruno.",
     "region_id": "sambas",
     "alternative_names": ["kraton", "keraton"],
+    "related": [
+      { "kind": "usaha", "slug": "contoh-usaha" },
+      { "kind": "article", "slug": "contoh-artikel" }
+    ],
     "status": "published",
     "images": [
       {
@@ -42,4 +46,8 @@ docs {
   `alternative_names` (opsional, max 10): nama sehari-hari untuk search
   publik `GET /api/v1/places?q=` (exact/prefix pada normalized). Response
   place selalu menyertakan `alternative_names: string[]`.
+
+  `related` (opsional, max 12): mesh content_links - lihat
+  docs/api/80-api-content-links.md. Kinds: word|article|place|event|usaha|
+  karya|kreator|cuisine|layanan. Tiap item wajib slug atau id.
 }

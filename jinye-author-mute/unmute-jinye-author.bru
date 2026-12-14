@@ -1,0 +1,15 @@
+meta {
+  name: Unmute Jinye author
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/users/me/jinye-mutes/{{mutedUserId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}

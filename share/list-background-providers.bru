@@ -20,6 +20,7 @@ tests {
     expect(res.body.success).to.equal(true);
     expect(res.body.data.providers).to.be.an("array");
     expect(res.body.data.providers.length).to.be.at.least(1);
+    expect(res.body.data.providers[0].id).to.equal("unsplash");
     for (const p of res.body.data.providers) {
       expect(p).to.have.property("id");
       expect(p).to.have.property("label");
