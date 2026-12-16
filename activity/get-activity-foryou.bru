@@ -1,0 +1,29 @@
+docs {
+Chip Rekomendasi (#472, 82-api-feed-trending.md).
+
+category=foryou: trending (dilihat/dikomentari) + "Baru" kata/wisata,
+dicampur server-side. Item punya field reason. Cursor opaque fyp:<gen>:<pos>.
+Auth opsional (Bearer sah = karya sendiri dibuang).
+}
+
+meta {
+  name: Get Activity Feed - foryou (Rekomendasi #472)
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/v1/activity?limit=20&category=foryou
+  body: none
+  auth: none
+}
+
+tests {
+  test("200: item punya reason valid", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    const ok = ["trending_viewed", "trending_commented", "trending_searched", "new"];
+    for (const item of res.body.data) {
+      expect(ok).to.include(item.reason);
+    }
+  });
+}
