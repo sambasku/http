@@ -1,0 +1,20 @@
+meta {
+  name: Petakate today
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/petakate/today
+  body: none
+  auth: none
+}
+
+headers {
+  X-Device-Id: {{deviceId}}
+}
+
+docs {
+  Puzzle harian WIB. Tanpa lemma saat in_progress.
+  Lihat docs/api/71-api-petakate.md.
+}
