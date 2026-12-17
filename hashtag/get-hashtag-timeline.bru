@@ -1,0 +1,27 @@
+meta {
+  name: get-hashtag-timeline
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/hashtags/:tag/timeline?limit=20
+  body: none
+  auth: none
+}
+
+params:path {
+  tag: gawai
+}
+
+params:query {
+  limit: 20
+  ~cursor:
+}
+
+docs {
+  GET /api/v1/hashtags/:tag/timeline (#508)
+  Publik. Soft auth opsional (Bearer) supaya block/mute viewer diterapkan.
+  Tag dinormalisasi a-z; invalid → items [].
+  Cursor keyset opaque (next_cursor).
+}
