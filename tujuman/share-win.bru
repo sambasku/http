@@ -17,13 +17,17 @@ auth:bearer {
 body:multipart-form {
   puzzle_id: {{tujumanPuzzleId}}
   file: @file(/tmp/tujuman-grid.png)
+  caption: Opsional catatan
 }
 
 docs {
   Bagikan kemenangan ke linimasa. Wajib login.
   Play harus status won pada viewerKey u:{userId} puzzle yang sama.
-  Multipart: puzzle_id + file (png/jpeg/webp, maks 5 MB).
+  Multipart: puzzle_id + file (PNG grid, maks 300 KB, sisi 16-1000 px) + caption opsional (maks 140 karakter).
+  400 VALIDATION_ERROR bila caption >140 atau gambar tidak lolos validasi.
   200: { success, data: { mode, tries, image_url } }
+  Payload event tujuman_shared: { copy, caption?, image_url, mode }; body feed = copy + baris baru opsional + caption.
+  GET /api/v1/tujuman/shares/:id mengembalikan caption null atau string.
   404 TUJUMAN_PLAY_NOT_FOUND bila mainan tidak ada di akun ini.
   409 TUJUMAN_NOT_WON bila belum menang.
   Satu event tujuman_shared per user per puzzle. Share ulang menimpa payload.
