@@ -34,4 +34,8 @@ tests {
     expect(res.body.success).to.equal(true);
     expect(res.body.data).to.be.an('array');
   });
+
+  test("meta.self_excluded false (#497)", () => {
+    expect(res.body.meta.self_excluded).to.equal(false);
+  });
 }

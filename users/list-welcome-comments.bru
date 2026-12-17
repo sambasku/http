@@ -1,0 +1,18 @@
+docs {
+List sapaan di thread welcome user (publik). Auth opsional.
+}
+
+meta {
+  name: List Welcome Comments
+  seq: 40
+}
+
+get {
+  url: {{baseUrl}}/api/v1/users/{{welcome_username}}/welcome/comments
+  body: none
+  auth: none
+}
+
+vars {
+  welcome_username: ganti-dengan-username
+}

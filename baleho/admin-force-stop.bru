@@ -1,0 +1,25 @@
+meta {
+  name: Admin force-stop Baleho
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/v1/admin/baleho/placements/{{placementId}}/force-stop
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "reason": "admin_force_stop"
+  }
+}
+
+docs {
+  live/paused → expired + lepas slot (berhentikan paksa). Tidak bisa ditayangkan ulang.
+}

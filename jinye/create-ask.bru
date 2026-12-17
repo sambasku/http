@@ -1,0 +1,25 @@
+docs {
+Kirim Jinye tanya arti. Satu lemma Sambas, tanpa foto atau suara.
+Body di server disamakan dengan ask_lemma.
+}
+
+meta {
+  name: Create Jinye Ask
+  seq: 41
+}
+
+post {
+  url: {{baseUrl}}/api/v1/jinye
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+  {
+    "ask_lemma": "batang"
+  }
+}

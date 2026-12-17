@@ -1,11 +1,11 @@
 meta {
-  name: Petakate guess
+  name: Tujuman guess
   type: http
   seq: 3
 }
 
 post {
-  url: {{baseUrl}}/api/v1/petakate/guess
+  url: {{baseUrl}}/api/v1/tujuman/guess
   body: json
   auth: none
 }
@@ -17,9 +17,9 @@ headers {
 
 body:json {
   {
-    "puzzle_id": "{{petakatePuzzleId}}",
-    "guess": "{{petakateGuess}}",
-    "guess_id": "{{petakateGuessId}}"
+    "puzzle_id": "{{tujumanPuzzleId}}",
+    "guess": "{{tujumanGuess}}",
+    "guess_id": "{{tujumanGuessId}}"
   }
 }
 

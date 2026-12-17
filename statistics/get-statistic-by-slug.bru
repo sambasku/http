@@ -1,0 +1,27 @@
+meta {
+  name: Get Statistic by slug (public)
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/statistics/penduduk-jenis-kelamin
+  body: none
+  auth: none
+}
+
+docs {
+  # GET /api/v1/statistics/:slug
+  Detail + rows sumber, atau `enabled=false` + `reason`.
+  404 bila slug tidak ada. Lihat docs/api/81-api-statistics.md.
+}
+
+tests {
+  test("status 200 atau 404", () => {
+    expect([200, 404]).to.include(res.status);
+    if (res.status === 200) {
+      expect(res.body.success).to.equal(true);
+      expect(res.body.data).to.have.property('enabled');
+      expect(res.body.data).to.have.property('slug');
+    }
+  });
+}

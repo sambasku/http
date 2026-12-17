@@ -1,0 +1,40 @@
+docs {
+Kirim sapaan di thread welcome user. Login wajib. Teks dan/atau sticker_id.
+}
+
+meta {
+  name: Create Welcome Comment
+  seq: 41
+}
+
+post {
+  url: {{baseUrl}}/api/v1/users/{{welcome_username}}/welcome/comments
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+  {
+    "body": "Selamat datang di SambasKu"
+  }
+}
+
+vars {
+  welcome_username: ganti-dengan-username
+}
+
+script:post-response {
+  if (res.body?.data?.id) {
+    bru.setVar("welcome_comment_id", res.body.data.id);
+  }
+}
+
+tests {
+  test("201 welcome comment created", () => {
+    expect(res.status).to.equal(201);
+  });
+}

@@ -48,6 +48,10 @@ tests {
     }
   });
 
+  test("meta.self_excluded true (#497)", () => {
+    expect(res.body.meta.self_excluded).to.equal(true);
+  });
+
   test("feed tetap terisi dan tidak kehilangan semua jenis", () => {
     expect(res.body.data.length).to.be.greaterThan(0);
     const kinds = [...new Set(res.body.data.map((i) => i.kind))];

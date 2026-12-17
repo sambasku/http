@@ -1,0 +1,26 @@
+docs {
+Jawab arti dari Jinye tanya. as_answer true menulis komentar plus makna.
+Tanpa flag, komentar biasa dan kamus tidak berubah.
+}
+
+meta {
+  name: Answer Jinye Ask
+  seq: 42
+}
+
+post {
+  url: {{baseUrl}}/api/v1/jinye/{{jinye_id}}/comments
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:json {
+  {
+    "body": "pohon",
+    "as_answer": true
+  }
+}

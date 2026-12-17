@@ -1,0 +1,31 @@
+meta {
+  name: Tujuman share win
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/v1/tujuman/share
+  body: multipartForm
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{access_token}}
+}
+
+body:multipart-form {
+  puzzle_id: {{tujumanPuzzleId}}
+  file: @file(/tmp/tujuman-grid.png)
+}
+
+docs {
+  Bagikan kemenangan ke linimasa. Wajib login.
+  Play harus status won pada viewerKey u:{userId} puzzle yang sama.
+  Multipart: puzzle_id + file (png/jpeg/webp, maks 5 MB).
+  200: { success, data: { mode, tries, image_url } }
+  404 TUJUMAN_PLAY_NOT_FOUND bila mainan tidak ada di akun ini.
+  409 TUJUMAN_NOT_WON bila belum menang.
+  Satu event tujuman_shared per user per puzzle. Share ulang menimpa payload.
+  Path ini tidak ada di alias /api/v1/petakate.
+}

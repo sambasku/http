@@ -1,0 +1,31 @@
+meta {
+  name: Admin List Statistics
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/api/v1/admin/statistics
+  body: none
+  auth: bearer
+}
+
+auth {
+  mode: bearer
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+docs {
+  # GET /api/v1/admin/statistics
+  Semua master (termasuk disabled). Role root/admin.
+}
+
+tests {
+  test("status 200 + items", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data.items).to.be.an('array');
+  });
+}

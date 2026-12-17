@@ -1,0 +1,50 @@
+meta {
+  name: Admin Create Statistic
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/v1/admin/statistics
+  body: json
+  auth: bearer
+}
+
+auth {
+  mode: bearer
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:json {
+  {
+    "provider_id": "{{statisticProviderId}}",
+    "chart_type": "line",
+    "map_version": 1,
+    "source_adapter": "opendata_sambas_json_v1",
+    "source_url": "https://opendata.sambas.go.id/json/94",
+    "rows_path": "data",
+    "metadata_title": "Uji Bruno Penduduk",
+    "title_template": "Uji Bruno Kec. {name}",
+    "enabled": false,
+    "ast_json": "{\"reshape\":{\"op\":\"identity\"},\"join\":{\"local\":{\"entity\":\"kecamatan\",\"field\":\"name\"},\"source\":{\"field\":\"uraian\"},\"normalize\":[\"nfc\",\"trim\",\"collapseSpace\"],\"aliases\":[]},\"encoding\":{\"x\":{\"field\":\"tahun\",\"type\":\"year\",\"label\":\"Tahun\"},\"y\":{\"field\":\"jumlah\",\"type\":\"int\",\"label\":\"Jumlah\",\"unit\":\"Orang\"},\"series\":{\"field\":\"keterangan\",\"type\":\"string\",\"label\":\"Jenis kelamin\"}}}"
+  }
+}
+
+docs {
+  # POST /api/v1/admin/statistics
+  Buat master. Jangan kirim `slug`.
+  Server membuat slug dari `metadata_title`.
+  Bentrok dapat suffix `-2` .. `-20`.
+  Butuh `statisticProviderId` (provider yang sudah ada) dan `accessToken` admin.
+}
+
+tests {
+  test("200 dan slug diisi server", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data.slug).to.be.a('string');
+    expect(res.body.data.slug.length).to.be.above(0);
+  });
+}
