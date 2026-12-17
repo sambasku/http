@@ -1,0 +1,27 @@
+docs {
+GET /api/v1/chat/messages?around_id= - jendela pesan di sekitar id.
+Mutex dengan before_* / after_*. Auth opsional. 404 jika id tidak ada.
+Response: has_more (lebih lama) + has_more_newer (lebih baru).
+}
+
+meta {
+  name: List Chat Messages Around
+  seq: 2.6
+}
+
+get {
+  url: {{baseUrl}}/api/v1/chat/messages?around_id={{chatMessageId}}&limit=40
+  body: none
+  auth: none
+}
+
+tests {
+  test("200 atau 404", () => {
+    expect([200, 404]).to.include(res.status);
+    if (res.status === 200) {
+      expect(res.body.success).to.equal(true);
+      expect(res.body.data.items).to.be.an("array");
+      expect(res.body.data).to.have.property("has_more");
+    }
+  });
+}

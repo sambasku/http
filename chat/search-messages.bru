@@ -1,0 +1,26 @@
+docs {
+GET /api/v1/chat/messages/search - cari pesan teks channel public.
+Query: q (min 2 max 64), limit (default 20 max 20), cursor (opsional).
+Auth opsional. Hasil terbaru dulu + next_cursor keyset.
+}
+
+meta {
+  name: Search Chat Messages
+  seq: 2.5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/chat/messages/search?q=halo&limit=20
+  body: none
+  auth: none
+}
+
+tests {
+  test("200 + items array", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data.items).to.be.an("array");
+    expect(res.body.data).to.have.property("has_more");
+    expect(res.body.data).to.have.property("next_cursor");
+  });
+}
