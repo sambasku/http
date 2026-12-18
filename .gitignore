@@ -4,3 +4,6 @@
 # lolos hanya karena namanya bukan `production.bru` persis.
 environments/*.bru
 !environments/local.bru
+
+# graphify index (generated lokal; jangan commit)
+graphify-out/
