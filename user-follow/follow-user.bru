@@ -1,0 +1,25 @@
+meta {
+  name: Follow user
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/users/{{username}}/follow
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {}
+}
+
+docs {
+  POST /api/v1/users/:username/follow
+  Login. 201 baru, 200 sudah mengikuti.
+  400 diri sendiri / akun sistem, 403 diblokir, 404 user tidak ada.
+}

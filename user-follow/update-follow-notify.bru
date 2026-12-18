@@ -1,0 +1,26 @@
+meta {
+  name: Update follow notify
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/users/{{username}}/follow
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "notify_bekesah": true
+  }
+}
+
+docs {
+  PATCH /api/v1/users/:username/follow
+  Body { notify_bekesah: bool }. 404 NOT_FOLLOWING bila belum mengikuti.
+}

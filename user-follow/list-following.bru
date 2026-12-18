@@ -1,0 +1,21 @@
+meta {
+  name: List following
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/users/{{username}}/following?limit=20
+  body: none
+  auth: none
+}
+
+params:query {
+  limit: 20
+  ~cursor:
+}
+
+docs {
+  GET /api/v1/users/:username/following
+  Publik. Kursor keyset (next_cursor). 404 bila user tidak ada.
+}
