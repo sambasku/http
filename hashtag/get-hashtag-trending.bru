@@ -1,0 +1,21 @@
+meta {
+  name: get-hashtag-trending
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/hashtags/trending?limit=10
+  body: none
+  auth: none
+}
+
+params:query {
+  limit: 10
+}
+
+docs {
+  GET /api/v1/hashtags/trending (#508 Sedang dibicarakan)
+  Snapshot generation aktif, urut skor turun. Default limit 10 (hub).
+  Kosong → items []. Tidak expose skor mentah.
+}
