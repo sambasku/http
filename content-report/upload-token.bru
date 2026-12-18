@@ -1,0 +1,19 @@
+meta {
+  name: Content report upload token
+  type: http
+  seq: 2
+}
+
+docs {
+  Wajib login. Query folder hanya `/content-reports`.
+}
+
+get {
+  url: {{baseUrl}}/api/v1/content-reports/upload-token?folder=/content-reports
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}

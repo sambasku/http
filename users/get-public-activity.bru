@@ -64,9 +64,16 @@ tests {
     expect(res.body.data.items.length).to.be.at.most(20);
     if (res.body.data.items.length > 0) {
       const item = res.body.data.items[0];
-      expect(['contribution', 'comment', 'verification', 'vote']).to.include(
-        item.kind,
-      );
+      expect([
+        'kamus',
+        'explore',
+        'bekesah',
+        'avatar_update',
+        'contribution',
+        'comment',
+        'verification',
+        'vote',
+      ]).to.include(item.kind);
       expect(item.occurred_at).to.be.a('string');
       expect(item.summary).to.be.a('string');
       expect(item).to.not.have.property('user_id');

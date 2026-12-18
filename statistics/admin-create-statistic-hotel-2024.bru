@@ -1,0 +1,36 @@
+meta {
+  name: Admin Create Statistic - Hotel 2024
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/api/v1/admin/statistics
+  body: json
+  auth: bearer
+}
+
+auth {
+  mode: bearer
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:json {
+  {
+    "provider_id": "{{statisticProviderId}}",
+    "chart_type": "line",
+    "map_version": 1,
+    "source_adapter": "opendata_sambas_json_v1",
+    "source_url": "https://opendata.sambas.go.id/json/117",
+    "source_page_url": "https://opendata.sambas.go.id/Informasi/Daftardata",
+    "geo_scope": "kabupaten",
+    "output_kind": "table",
+    "rows_path": "data",
+    "metadata_title": "Daftar Usaha Perhotelan Kabupaten Sambas 2024",
+    "title_template": "Daftar Usaha Perhotelan Kabupaten Sambas 2024",
+    "enabled": false,
+    "ast_json": "{\"reshape\":{\"op\":\"identity\"},\"filter\":{\"field\":\"tahun\",\"eq\":\"2024\"},\"join\":{\"local\":{\"entity\":\"kabupaten\",\"field\":\"name\"},\"source\":{\"field\":\"_\"},\"normalize\":[],\"aliases\":[]},\"encoding\":{\"x\":{\"field\":\"tahun\",\"type\":\"year\",\"label\":\"Tahun\"},\"y\":{\"field\":\"keterangan\",\"type\":\"string\",\"label\":\"Nama hotel\"},\"table_columns\":[{\"field\":\"no\",\"type\":\"int\",\"label\":\"No\"},{\"field\":\"keterangan\",\"type\":\"string\",\"label\":\"Nama hotel\"},{\"field\":\"jumlah\",\"type\":\"string\",\"label\":\"Alamat\"}]}}"
+  }
+}

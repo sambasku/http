@@ -51,6 +51,11 @@ tests {
   test("meta.self_excluded true (#497)", () => {
     expect(res.body.meta.self_excluded).to.equal(true);
   });
+  test("meta.join_hour_filtered true (auth + all)", () => {
+    expect(res.body.meta.join_hour_filtered).to.equal(true);
+    expect(res.body.meta).to.have.property('join_hour_wib');
+    expect(res.body.meta.join_hour_wib).to.be.a('number');
+  });
 
   test("feed tetap terisi dan tidak kehilangan semua jenis", () => {
     expect(res.body.data.length).to.be.greaterThan(0);
