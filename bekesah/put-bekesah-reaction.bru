@@ -1,0 +1,27 @@
+meta {
+  name: Put Bekesah Reaction
+  type: http
+  seq: 9
+}
+
+put {
+  url: {{baseUrl}}/api/v1/bekesah/{{bekesahId}}/reactions
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "kind": "love"
+  }
+}
+
+docs {
+  PUT /api/v1/bekesah/:id/reactions
+  Login. kind: love | haha | wow | sad | support.
+  Jenis sama = no-op. Jenis lain mengganti. 200 ringkasan.
+}

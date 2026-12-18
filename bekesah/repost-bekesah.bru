@@ -1,0 +1,21 @@
+meta {
+  name: Repost Bekesah
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/api/v1/bekesah/{{bekesahId}}/repost
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  POST /api/v1/bekesah/:id/repost
+  Repost polos. Tidak makan kuota. Depth 1.
+  403 milik sendiri atau diblokir. 409 sudah merepost. 400 induk sudah repost.
+}

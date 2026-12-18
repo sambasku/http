@@ -1,0 +1,20 @@
+meta {
+  name: Get Bekesah Reactions
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/api/v1/bekesah/{{bekesahId}}/reactions
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  GET /api/v1/bekesah/:id/reactions
+  Publik. my_kind terisi bila login. 404 Bekesah tidak ada.
+}

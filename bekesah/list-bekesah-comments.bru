@@ -1,0 +1,21 @@
+meta {
+  name: List Bekesah Comments
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/v1/bekesah/{{bekesahId}}/comments?limit=20
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  GET /api/v1/bekesah/:id/comments
+  Publik. Auth opsional supaya blok either-way tersaring.
+  404 bila Bekesah tidak published atau kamu diblokir penulisnya.
+}

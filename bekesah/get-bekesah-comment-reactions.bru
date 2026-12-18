@@ -1,0 +1,20 @@
+meta {
+  name: Get Bekesah Comment Reactions
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/api/v1/bekesah/{{bekesahId}}/comments/{{bekesahCommentId}}/reactions
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  GET /api/v1/bekesah/:id/comments/:commentId/reactions
+  Publik. my_kind terisi bila login. 404 bila komentar tidak published.
+}

@@ -1,0 +1,20 @@
+meta {
+  name: Delete Bekesah Comment
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/bekesah/{{bekesahId}}/comments/{{bekesahCommentId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  DELETE /api/v1/bekesah/:id/comments/:commentId
+  Penulis saja. Status deleted_by_author. Bukan penulis = 403.
+}

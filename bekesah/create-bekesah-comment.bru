@@ -1,0 +1,27 @@
+meta {
+  name: Create Bekesah Comment
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/v1/bekesah/{{bekesahId}}/comments
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "body": "Enak dilihat."
+  }
+}
+
+docs {
+  POST /api/v1/bekesah/:id/comments
+  Login. Teks polos, maks 500. 201 komentar.
+  403 BLOCKED_INTERACTION. 404 Bekesah tidak ada.
+}

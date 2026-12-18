@@ -1,0 +1,20 @@
+meta {
+  name: Unrepost Bekesah
+  type: http
+  seq: 13
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/bekesah/{{bekesahId}}/repost
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  DELETE /api/v1/bekesah/:id/repost
+  Batalkan repost polos milik kamu. 404 bila belum merepost.
+}

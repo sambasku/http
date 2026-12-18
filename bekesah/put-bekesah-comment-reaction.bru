@@ -1,0 +1,27 @@
+meta {
+  name: Put Bekesah Comment Reaction
+  type: http
+  seq: 11
+}
+
+put {
+  url: {{baseUrl}}/api/v1/bekesah/{{bekesahId}}/comments/{{bekesahCommentId}}/reactions
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "kind": "support"
+  }
+}
+
+docs {
+  PUT /api/v1/bekesah/:id/comments/:commentId/reactions
+  Reaksi pada komentar (target_type bekesah_comment).
+  Tidak mengubah reaction_count kartu Bekesah.
+}

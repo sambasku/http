@@ -1,0 +1,20 @@
+meta {
+  name: Delete Bekesah Reaction
+  type: http
+  seq: 10
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/bekesah/{{bekesahId}}/reactions
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  DELETE /api/v1/bekesah/:id/reactions
+  Cabut reaksi kamu pada Bekesah. 200 ringkasan.
+}
