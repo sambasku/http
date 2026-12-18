@@ -1,0 +1,16 @@
+meta {
+  name: Get Bekesah
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/bekesah/{{bekesahId}}
+  body: none
+  auth: none
+}
+
+docs {
+  GET /api/v1/bekesah/:id
+  Publik. 404 bila bukan published atau diblokir either-way.
+}

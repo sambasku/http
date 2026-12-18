@@ -1,0 +1,16 @@
+meta {
+  name: List user Bekesah
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/users/{{username}}/bekesah?limit=20
+  body: none
+  auth: none
+}
+
+docs {
+  GET /api/v1/users/:username/bekesah
+  Publik. Hanya status published. 404 bila user tidak ada.
+}

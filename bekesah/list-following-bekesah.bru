@@ -1,0 +1,21 @@
+meta {
+  name: List following Bekesah
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/bekesah?limit=20
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  GET /api/v1/bekesah
+  Login. Hanya Bekesah published dari user yang diikuti.
+  Follow kosong = data array kosong, bukan error.
+}

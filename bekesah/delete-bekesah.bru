@@ -1,0 +1,20 @@
+meta {
+  name: Delete Bekesah
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/bekesah/{{bekesahId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+docs {
+  DELETE /api/v1/bekesah/:id
+  Penulis saja. Status deleted_by_author. Bukan penulis = 404.
+}

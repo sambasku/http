@@ -1,0 +1,30 @@
+meta {
+  name: Create Bekesah
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/bekesah
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "body_markdown": "Pagi di pasar.",
+    "lat": 1.36,
+    "lng": 109.32,
+    "location_label": "Sambas"
+  }
+}
+
+docs {
+  POST /api/v1/bekesah
+  Login. 201 kartu. Wajib teks, gambar allowlist, atau lat+lng.
+  400 markdown ditolak / koordinat tidak berpasangan. 429 kuota 10/jam.
+}
