@@ -1,0 +1,11 @@
+meta {
+  name: Merangkai daily leaderboard
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/merangkai/leaderboard/daily?limit=25
+  body: none
+  auth: none
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Merangkai start daily challenge
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/v1/merangkai/sessions
+  body: json
+  auth: none
+}
+
+headers {
+  X-Device-Id: merangkai-bruno-device
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "mode": "challenge_daily"
+  }
+}
