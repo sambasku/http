@@ -1,0 +1,19 @@
+meta {
+  name: Merangkai get session
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/merangkai/sessions/{{merangkaiSessionId}}
+  body: none
+  auth: none
+}
+
+headers {
+  X-Device-Id: {{deviceId}}
+}
+
+docs {
+  Restore grid, found list, timer sisa. Pemilik session = viewer key sama.
+}

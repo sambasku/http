@@ -1,0 +1,27 @@
+meta {
+  name: Merangkai submit
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/merangkai/sessions/{{merangkaiSessionId}}/submit
+  body: json
+  auth: none
+}
+
+headers {
+  X-Device-Id: {{deviceId}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "submit_id": "{{merangkaiSubmitId}}",
+    "cells": [[0, 0], [0, 1], [1, 0]]
+  }
+}
+
+docs {
+  submit_id ULID26 idempotent. Sukses: replacements saja. Gagal: code BAD_PATH, TOO_SHORT, dll.
+}
