@@ -1,0 +1,49 @@
+meta {
+  name: Admin Create Statistic inline v2 markdown sample
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/api/v1/admin/statistics
+  body: json
+  auth: bearer
+}
+
+auth {
+  mode: bearer
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:json {
+  {
+    "provider_id": "{{statisticProviderId}}",
+    "geo_scope": "kabupaten",
+    "output_kind": "markdown",
+    "chart_type": "line",
+    "map_version": 2,
+    "source_adapter": "ast_inline_v2",
+    "source_url": "",
+    "source_page_url": "https://opendata.sambas.go.id",
+    "rows_path": "data",
+    "metadata_title": "Dummy Markdown Data & Statistik Kab. Sambas",
+    "title_template": "Laporan ringkas Kab. Sambas",
+    "enabled": false,
+    "ast_json": "{\"reshape\":{\"op\":\"identity\"},\"join\":{\"local\":{\"entity\":\"kabupaten\",\"field\":\"name\"},\"source\":{\"field\":\"_\"},\"normalize\":[],\"aliases\":[]},\"encoding\":{\"y\":{\"field\":\"_\",\"type\":\"string\",\"label\":\"-\"}},\"payload\":{\"markdown\":\"# Ringkasan Data & Statistik Kabupaten Sambas\\n\\nIni **dummy lengkap** untuk uji `output_kind` `markdown`: heading, daftar, tabel, gambar, kutipan, dan tautan.\\n\\n## Tabel perbandingan\\n\\n| Indikator | 2023 | 2024 |\\n| --- | ---: | ---: |\\n| Usaha perhotelan terdaftar | 80 | 77 |\\n| Penginap yang tercatat | 45 | 48 |\\n| Infografis tayang | 3 | 5 |\\n\\n## Infografis contoh\\n\\nGambar di bawah memakai HTTPS (wajib probe API). Tap di app membuka preview fullscreen lewat renderer Markdown.\\n\\n![Contoh infografis Open Data](https://placehold.co/800x450/png?text=Infografis+Sambas)\\n\\n## Daftar isi utama\\n\\n1. Data kependudukan per kecamatan\\n2. Daftar fasilitas kesehatan\\n3. Peta sebaran wisata\\n\\n- Bullet **satu**\\n- Bullet *dua*\\n- Bullet dengan [tautan internal placeholder](#tabel-perbandingan)\\n\\n> Data bersumber dari portal Open Data Kabupaten Sambas. Nilai di tabel ini\\n> hanya contoh QA, bukan angka resmi terbaru.\\n\\nTautan luar: [Portal Open Data Sambas](https://opendata.sambas.go.id)\\n\\n### Catatan teknis\\n\\nKode inline `output_kind = markdown` tidak dirender di Markdown, hanya di UI native.\"}}"
+  }
+}
+
+docs {
+  # POST /api/v1/admin/statistics
+  Sample markdown GFM: tmp/statistics-inline-v2-markdown-sample.md
+}
+
+tests {
+  test("200 dan output_kind markdown", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.data.output_kind).to.equal('markdown');
+    expect(res.body.data.map_version).to.equal(2);
+  });
+}

@@ -1,0 +1,49 @@
+meta {
+  name: Admin Create Statistic inline v2 text sample
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/api/v1/admin/statistics
+  body: json
+  auth: bearer
+}
+
+auth {
+  mode: bearer
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:json {
+  {
+    "provider_id": "{{statisticProviderId}}",
+    "geo_scope": "kabupaten",
+    "output_kind": "text",
+    "chart_type": "line",
+    "map_version": 2,
+    "source_adapter": "ast_inline_v2",
+    "source_url": "",
+    "source_page_url": "https://opendata.sambas.go.id",
+    "rows_path": "data",
+    "metadata_title": "Ringkasan Satu Data Kabupaten Sambas",
+    "title_template": "Ringkasan Satu Data Kab. Sambas",
+    "enabled": false,
+    "ast_json": "{\"reshape\":{\"op\":\"identity\"},\"join\":{\"local\":{\"entity\":\"kabupaten\",\"field\":\"name\"},\"source\":{\"field\":\"_\"},\"normalize\":[],\"aliases\":[]},\"encoding\":{\"y\":{\"field\":\"_\",\"type\":\"string\",\"label\":\"-\"}},\"payload\":{\"text\":\"Kabupaten Sambas punya puluhan dataset terbuka di portal Satu Data. Ringkasan ini hanya contoh QA untuk output_kind text: teks polos, tanpa Markdown.\\n\\nAngka resmi selalu di portal Open Data. Kalau butuh tabel, grafik, atau tautan kaya, pakai output_kind markdown, chart/table, atau url.\"}}"
+  }
+}
+
+docs {
+  # POST /api/v1/admin/statistics
+  Sample text statis: tmp/statistics-inline-v2-text-sample.md
+}
+
+tests {
+  test("200 dan output_kind text", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.data.output_kind).to.equal('text');
+    expect(res.body.data.map_version).to.equal(2);
+  });
+}

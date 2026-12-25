@@ -1,0 +1,24 @@
+docs {
+Bagikan kartu lemma ke linimasa dengan PNG (multipart).
+Login. Dedupe user+kata per hari; payload event berisi image_url + caption opsional.
+Lampirkan field multipart `file` (PNG kartu) di Bruno sebelum kirim.
+}
+
+meta {
+  name: Share Word Card To Feed
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/v1/words/{{word_id}}/card-shares/feed
+  body: multipartForm
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{contributor_access_token}}
+}
+
+body:multipart-form {
+  caption: Opsional dari Bruno
+}

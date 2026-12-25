@@ -1,0 +1,48 @@
+meta {
+  name: Admin Create Statistic inline v2 url sample
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/api/v1/admin/statistics
+  body: json
+  auth: bearer
+}
+
+auth {
+  mode: bearer
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:json {
+  {
+    "provider_id": "{{statisticProviderId}}",
+    "geo_scope": "kabupaten",
+    "output_kind": "url",
+    "chart_type": "line",
+    "map_version": 2,
+    "source_adapter": "ast_inline_v2",
+    "source_url": "",
+    "source_page_url": "https://opendata.sambas.go.id",
+    "rows_path": "data",
+    "metadata_title": "Portal Open Data Kabupaten Sambas",
+    "title_template": "Buka Open Data Kab. Sambas",
+    "enabled": false,
+    "ast_json": "{\"reshape\":{\"op\":\"identity\"},\"join\":{\"local\":{\"entity\":\"kabupaten\",\"field\":\"name\"},\"source\":{\"field\":\"_\"},\"normalize\":[],\"aliases\":[]},\"encoding\":{\"y\":{\"field\":\"_\",\"type\":\"string\",\"label\":\"-\"}},\"payload\":{\"href\":\"https://opendata.sambas.go.id\"}}"
+  }
+}
+
+docs {
+  # POST /api/v1/admin/statistics
+  Sample output_kind url: tmp/statistics-inline-v2-url-sample.md
+}
+
+tests {
+  test("200 dan output_kind url", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.data.output_kind).to.equal('url');
+  });
+}

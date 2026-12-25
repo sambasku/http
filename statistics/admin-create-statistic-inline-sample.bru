@@ -1,0 +1,53 @@
+meta {
+  name: Admin Create Statistic inline v2 sample
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/api/v1/admin/statistics
+  body: json
+  auth: bearer
+}
+
+auth {
+  mode: bearer
+}
+
+headers {
+  Authorization: Bearer {{accessToken}}
+}
+
+body:json {
+  {
+    "provider_id": "{{statisticProviderId}}",
+    "geo_scope": "kabupaten",
+    "output_kind": "table",
+    "chart_type": "line",
+    "map_version": 2,
+    "source_adapter": "ast_inline_v2",
+    "source_url": "",
+    "source_page_url": "",
+    "rows_path": "data",
+    "metadata_title": "Contoh fasilitas kesehatan Kabupaten Sambas (inline)",
+    "title_template": "Fasilitas kesehatan Kab. Sambas",
+    "enabled": false,
+    "ast_json": "{\"reshape\":{\"op\":\"identity\"},\"join\":{\"local\":{\"entity\":\"kabupaten\",\"field\":\"name\"},\"source\":{\"field\":\"_\"},\"normalize\":[],\"aliases\":[]},\"encoding\":{\"x\":{\"field\":\"tahun\",\"type\":\"year\",\"label\":\"Tahun\"},\"y\":{\"field\":\"nama\",\"type\":\"string\",\"label\":\"Nama fasilitas\"},\"table_columns\":[{\"field\":\"no\",\"type\":\"int\",\"label\":\"No\"},{\"field\":\"nama\",\"type\":\"string\",\"label\":\"Nama fasilitas\"},{\"field\":\"jenis\",\"type\":\"string\",\"label\":\"Jenis\"},{\"field\":\"alamat\",\"type\":\"string\",\"label\":\"Alamat\"}]},\"filters\":[{\"field\":\"nama\",\"type\":\"string\",\"label\":\"Nama\",\"ui\":\"search\"},{\"field\":\"jenis\",\"type\":\"string\",\"label\":\"Jenis\",\"ui\":\"search\"}],\"data\":[{\"tahun\":\"2024\",\"nama\":\"RSUD Kabupaten Sambas\",\"jenis\":\"Rumah sakit\",\"alamat\":\"Jl. Pangeran Abdurrahman, Kel. Sambas, Kec. Sambas\"},{\"tahun\":\"2024\",\"nama\":\"Puskesmas Sambas Kota\",\"jenis\":\"Puskesmas\",\"alamat\":\"Jl. Angkasa Pura, Kel. Sungai Pinang, Kec. Sambas\"},{\"tahun\":\"2024\",\"nama\":\"Puskesmas Pemangkat\",\"jenis\":\"Puskesmas\",\"alamat\":\"Jl. Raya Pemangkat, Kec. Pemangkat\"}]}"
+  }
+}
+
+docs {
+  # POST /api/v1/admin/statistics
+  Sample map_version 2 + ast_inline_v2: baris di ast_json.data[], source_url kosong.
+  Lihat tmp/statistics-inline-v2-sample.md untuk penjelasan kolom master.
+  Set enabled true di console setelah GET detail probe OK.
+}
+
+tests {
+  test("200 dan slug diisi server", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data.slug).to.be.a('string');
+    expect(res.body.data.map_version).to.equal(2);
+    expect(res.body.data.source_adapter).to.equal('ast_inline_v2');
+  });
+}
