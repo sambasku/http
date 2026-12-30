@@ -1,0 +1,30 @@
+docs {
+POST /api/v1/bejanjang-lok/ticket - tiket kota untuk akun login.
+
+Wajib Bearer. Nama di tiket dari profil SambasKu.
+}
+
+meta {
+  name: Mint Bejanjang Ticket
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/bejanjang-lok/ticket
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("200 + ticket/relay", () => {
+    expect(res.status).to.equal(200);
+    expect(res.body.success).to.equal(true);
+    expect(res.body.data.ticket).to.be.a("string").and.not.empty;
+    expect(res.body.data.relay_url).to.be.a("string").and.not.empty;
+    expect(res.body.data.expires_in).to.equal(60);
+  });
+}
